@@ -51,6 +51,7 @@ An E27 lamp for the **SANSI 10 W full-spectrum grow bulb** (measured: 65 mm wide
   - The neck bore is 56 mm. That only has to clear the narrow part of the bulb just below the cap.
 
 ![shade section](img/e27/shade_section.png)
+![shade and bulb cutaway](img/e27/shade_bulb_fit.png)
 
 ## V-slot version (2020 extrusions)
 ![V-slot version](img/e27/assembly_vslot.png)

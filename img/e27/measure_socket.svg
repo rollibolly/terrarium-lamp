@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 760" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c62828"/>
+    </marker>
+  </defs>
+  <style>
+    .body { fill:#eceae4; stroke:#333; stroke-width:2.5; }
+    .hid  { fill:none; stroke:#666; stroke-width:1.8; stroke-dasharray:7 5; }
+    .dim  { stroke:#c62828; stroke-width:2; fill:none; marker-start:url(#ar); marker-end:url(#ar); }
+    .ext  { stroke:#c62828; stroke-width:1; stroke-dasharray:4 3; }
+    .lbl  { fill:#c62828; font-size:24px; font-weight:700; }
+    .txt  { fill:#222; font-size:16px; }
+    .ttl  { fill:#111; font-size:20px; font-weight:700; }
+    .note { fill:#555; font-size:14px; }
+  </style>
+
+  <rect width="1220" height="760" fill="#fff"/>
+  <text x="30" y="40" class="ttl">E27 ceramic socket and SANSI bulb: what to measure (mm, with calipers)</text>
+
+  <!-- ================= SIDE VIEW ================= -->
+  <text x="140" y="90" class="ttl">1. Side view (as mounted: mouth down)</text>
+  <!-- body -->
+  <path class="body" d="M140,520 L340,520 L340,330 L318,262 L318,232 L278,232 L278,212 L202,212 L202,232 L162,232 L162,262 L140,330 Z"/>
+  <!-- ribs hint -->
+  <g stroke="#bbb" stroke-width="1">
+    <line x1="160" y1="340" x2="160" y2="510"/><line x1="185" y1="340" x2="185" y2="510"/>
+    <line x1="210" y1="340" x2="210" y2="510"/><line x1="240" y1="340" x2="240" y2="510"/>
+    <line x1="270" y1="340" x2="270" y2="510"/><line x1="295" y1="340" x2="295" y2="510"/>
+    <line x1="320" y1="340" x2="320" y2="510"/>
+  </g>
+  <!-- hidden cup + screw hole through the bar -->
+  <path class="hid" d="M168,520 L168,300 L312,300 L312,520"/>
+  <path class="hid" d="M213,300 L213,212 M229,300 L229,212"/>
+  <text x="182" y="320" class="note">cup floor</text>
+  <text x="290" y="205" class="note">raised bar</text>
+  <text x="300" y="560" class="note">mouth (brass thread inside)</text>
+
+  <!-- A widest diameter -->
+  <line class="ext" x1="140" y1="520" x2="140" y2="585"/><line class="ext" x1="340" y1="520" x2="340" y2="585"/>
+  <line class="dim" x1="143" y1="575" x2="337" y2="575"/>
+  <text x="228" y="605" class="lbl">A</text>
+
+  <!-- B total height -->
+  <line class="ext" x1="278" y1="212" x2="420" y2="212"/><line class="ext" x1="340" y1="520" x2="420" y2="520"/>
+  <line class="dim" x1="410" y1="215" x2="410" y2="517"/>
+  <text x="420" y="372" class="lbl">B</text>
+
+  <!-- E hole depth -->
+  <line class="ext" x1="202" y1="212" x2="70" y2="212"/><line class="ext" x1="168" y1="300" x2="70" y2="300"/>
+  <line class="dim" x1="80" y1="215" x2="80" y2="297"/>
+  <text x="50" y="265" class="lbl">E</text>
+
+  <!-- ================= BOTTOM VIEW ================= -->
+  <text x="560" y="90" class="ttl">2. Looking at the back (wire end)</text>
+  <circle cx="720" cy="330" r="100" class="hid"/>
+  <circle cx="720" cy="330" r="80" class="body"/>
+  <!-- terminal recesses -->
+  <rect x="690" y="260" width="60" height="26" rx="10" fill="#cfcac0" stroke="#333" stroke-width="1.5"/>
+  <rect x="690" y="374" width="60" height="26" rx="10" fill="#cfcac0" stroke="#333" stroke-width="1.5"/>
+  <circle cx="735" cy="273" r="6" fill="#8a7a50"/><circle cx="705" cy="387" r="6" fill="#8a7a50"/>
+  <!-- bar with 2 holes -->
+  <rect x="642" y="306" width="156" height="48" class="body"/>
+  <circle cx="666" cy="330" r="11" fill="#222"/>
+  <circle cx="774" cy="330" r="11" fill="#222"/>
+  <text x="560" y="255" class="note">terminal screws</text>
+  <line x1="640" y1="258" x2="728" y2="271" stroke="#888" stroke-width="1"/>
+
+  <!-- C hole centre to centre -->
+  <line class="ext" x1="666" y1="341" x2="666" y2="470"/><line class="ext" x1="774" y1="341" x2="774" y2="470"/>
+  <line class="dim" x1="669" y1="460" x2="771" y2="460"/>
+  <text x="712" y="492" class="lbl">C</text>
+
+  <!-- D hole diameter -->
+  <line class="ext" x1="763" y1="330" x2="763" y2="230"/><line class="ext" x1="785" y1="330" x2="785" y2="230"/>
+  <line class="dim" x1="740" y1="222" x2="760" y2="222" style="marker-start:none"/>
+  <line class="dim" x1="808" y1="222" x2="788" y2="222" style="marker-start:none"/>
+  <text x="812" y="230" class="lbl">D</text>
+  <text x="830" y="440" class="note">dashed = widest Ø (A)</text>
+
+  <!-- ================= BULB ================= -->
+  <text x="1040" y="90" class="ttl">3. Bulb</text>
+  <path class="body" transform="translate(130,0)" d="M965,140 L1015,140 L1015,195 L1035,215 L1045,280 L1045,345 Q1045,395 990,395 Q935,395 935,345 L935,280 L945,215 L965,195 Z"/>
+  <g transform="translate(130,0)" stroke="#999" stroke-width="1"><line x1="965" y1="152" x2="1015" y2="158"/><line x1="965" y1="166" x2="1015" y2="172"/><line x1="965" y1="180" x2="1015" y2="186"/></g>
+  <line class="ext" transform="translate(130,0)" x1="965" y1="140" x2="905" y2="140"/><line class="ext" transform="translate(130,0)" x1="990" y1="395" x2="905" y2="395"/>
+  <line class="dim" transform="translate(130,0)" x1="912" y1="143" x2="912" y2="392"/>
+  <text x="1010" y="272" class="lbl">F</text>
+
+  <!-- ================= TABLE ================= -->
+  <g transform="translate(30,640)">
+    <text y="0"   class="txt"><tspan class="lbl" font-size="18">A</tspan>  widest diameter of the ceramic body → sock_d</text>
+    <text y="24"  class="txt"><tspan class="lbl" font-size="18">B</tspan>  total height: mouth rim to the top of the raised bar → sock_h</text>
+    <text y="48"  class="txt"><tspan class="lbl" font-size="18">C</tspan>  hole centre to centre = (outer edge to outer edge + inner edge to inner edge) ÷ 2 → sock_hole_s</text>
+    <text y="72"  class="txt"><tspan class="lbl" font-size="18">D</tspan>  hole diameter (about 3.5 = M3, about 4.5 = M4)    <tspan class="lbl" font-size="18">E</tspan>  hole depth, from the cup floor to the top of the bar (sets the screw length)</text>
+    <text y="96"  class="txt"><tspan class="lbl" font-size="18">F</tspan>  bulb length, including the metal cap → bulb_l       A photo of the caliper reading is fine too.</text>
+  </g>
+</svg>

@@ -99,7 +99,10 @@ shade_tiers = [[40.6, 0], [44, 16], [44, 0]];
 rim_h      = 4;      // straight band at the rim
 shade_t    = 2.4;    // wall (radial, at the corners) - 6 lines at 0.4 mm
 n_flutes   = 36;     // grip flutes on the collar
-vent_k     = 0.42;   // size of the triangular vents relative to their facet
+vent_w     = 3;      // vent slot width
+vent_tip   = 60;     // angle of the slot's pointed top from horizontal (steep = prints with little cooling, e.g. ASA)
+// vent slots per diamond: [lateral offset, bottom, top] (Z below the collar top)
+vent_slots = [[0, -42, -22], [-6, -38, -23.5], [6, -38, -23.5]];
 plate_h    = 8;      // head top plate (holds the M4 inserts)
 ch         = 1.5;    // Voron edge chamfer
 ch_r       = 6.5;    // cable channel (octagon, round cable up to ~9 mm)
@@ -615,11 +618,16 @@ module collar_fill() {
     }
 }
 
-// triangular vent in the up-pointing facet above tier-B edge i (apex at a
-// tier-A corner): the hole closes to a point at the top, so no flat bridge
-module facet_vent(i) {
-    tri_cut(oct_pts(t_r(1), 0, t_z(1))[i], oct_pts(t_r(1), 0, t_z(1))[(i + 1) % 8],
-            oct_pts(t_r(0), 22.5, zA)[i], vent_k, 4, -10);
+// vertical vent slot through the wall at azimuth az, offset x sideways. The top
+// closes in a steep point (vent_tip from horizontal), so with little part cooling
+// there is no shallow edge to droop. Keep the top below the collar cone (Z -21).
+module vent_slot(az, v) {
+    x = v[0]; zb = v[1]; zt = v[2];
+    hs = vent_w / 2 * tan(vent_tip);               // height of the pointed top
+    rotate(az) hull() {
+        translate([34, x - vent_w / 2, zb]) cube([16, vent_w, zt - hs - zb]);
+        translate([34, x - 0.005, zt - 0.01]) cube([16, 0.01, 0.01]);
+    }
 }
 
 // vertical V groove cut into a surface facing +X (square s rotated 45 deg, h tall).
@@ -649,8 +657,9 @@ module shade() {
         // grip flutes on the collar
         for (i = [0 : n_flutes - 1]) rotate(i * 360 / n_flutes)
             translate([shade_rc, 0, -col_h + 2]) v_groove(1.4, col_h - 4.5);
-        // triangular vents in the upper facet band
-        for (i = [0 : 7]) facet_vent(i);
+        // vent slots: a group of 3 down the middle of each of the 8 diamonds
+        // where the flare meets the skirt
+        for (i = [0 : 7], v = vent_slots) vent_slot(22.5 + 45 * i, v);
     }
 }
 
